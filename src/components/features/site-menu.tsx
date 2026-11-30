@@ -80,7 +80,6 @@ function PreviewContent({ section }: { section: Section }) {
           <ul>{universities.map(({ abbreviation }) => (
             <li key={abbreviation}><span className="menu-campus-code">{abbreviation}</span></li>
           ))}</ul>
-          <strong>{event.shortName} {event.edition}</strong>
         </div>
       );
     case 'partners':
