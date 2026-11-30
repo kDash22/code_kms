@@ -12,9 +12,22 @@ type Section = (typeof navigation)[number]['id'];
 
 export function BrandMark() {
   return (
-    <svg className="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x=".5" y=".5" width="31" height="31" rx="6" stroke="currentColor" strokeOpacity=".45" />
-      <path d="M8 10l6 6-6 6m9 0h7" stroke="currentColor" strokeWidth="1.7" />
+    <svg className="brand-mark" width="36" height="30" viewBox="0 12 200 170" fill="none" aria-hidden="true">
+      <g fill="currentColor">
+        <path d="M127,175L196,175L186.12,158.03L126.49,169.78A27,27 0 0,1 127,175Z" />
+        <path d="M126.04,167.85L182.78,152.28L174.41,137.9L124.16,162.95A27,27 0 0,1 126.04,167.85Z" />
+        <path d="M123.22,161.22L171.35,132.63L163.11,118.47L120.11,156.99A27,27 0 0,1 123.22,161.22Z" />
+        <path d="M118.74,155.56L159.87,112.9L150.45,96.71L114.63,152.3A27,27 0 0,1 118.74,155.56Z" />
+        <path d="M112.92,151.29L146.44,89.82L133.67,67.88L108.1,149.24A27,27 0 0,1 112.92,151.29Z" />
+        <path d="M106.19,148.72L127.66,57.54L105.69,19.78L100.99,148.02A27,27 0 0,1 106.19,148.72Z" />
+        <path d="M99.01,148.02L94.31,19.78L72.34,57.54L93.81,148.72A27,27 0 0,1 99.01,148.02Z" />
+        <path d="M91.9,149.24L66.33,67.88L53.56,89.82L87.08,151.29A27,27 0 0,1 91.9,149.24Z" />
+        <path d="M85.37,152.3L49.55,96.71L40.13,112.9L81.26,155.56A27,27 0 0,1 85.37,152.3Z" />
+        <path d="M79.89,156.99L36.89,118.47L28.65,132.63L76.78,161.22A27,27 0 0,1 79.89,156.99Z" />
+        <path d="M75.84,162.95L25.59,137.9L17.22,152.28L73.96,167.85A27,27 0 0,1 75.84,162.95Z" />
+        <path d="M73.51,169.78L13.88,158.03L4,175L73,175A27,27 0 0,1 73.51,169.78Z" />
+      </g>
+      <text className="brand-edition" x="100" y="173" textAnchor="middle" fontSize="22" fontWeight="800" letterSpacing="-0.5">{event.edition}</text>
     </svg>
   );
 }
@@ -29,7 +42,7 @@ function HeaderBar({ children, onNavigate }: {
       <a href="#home" className="brand" aria-label={`${event.shortName}${event.edition} · ${event.name}`}
         onClick={onNavigate ? () => onNavigate('home') : undefined}>
         <BrandMark />
-        <span>{event.shortName}<b>{event.edition}</b></span>
+        <span>{event.shortName}</span>
       </a>
       <a href="#timeline" className="button button-small button-primary header-cta"
         onClick={onNavigate ? () => onNavigate('timeline') : undefined}>{event.primaryAction}</a>
