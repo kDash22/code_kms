@@ -6,6 +6,7 @@ import { event, navigation, partners, universities } from '../../../data/event';
 import { featuredPhase, phases } from '../../../data/phases';
 import { ui } from '../../../data/interface';
 import { encodeBinary } from '../../lib/binary';
+import { SocialIcon } from './social-icon';
 
 type Section = (typeof navigation)[number]['id'];
 
@@ -87,6 +88,20 @@ function PreviewContent({ section }: { section: Section }) {
         <ul className="menu-partner-preview">
           {previewPartners.map(({ slug, name }) => (
             <li key={slug}><Image src={`/logos/${slug}.webp`} alt={name} width={140} height={52} unoptimized /></li>
+          ))}
+        </ul>
+      );
+    case 'contact':
+      return (
+        <ul className="menu-contact-preview">
+          {event.socials.map(({ id, label, handle }) => (
+            <li key={id}>
+              <SocialIcon id={id} />
+              <div>
+                <strong>{label}</strong>
+                <span>{handle}</span>
+              </div>
+            </li>
           ))}
         </ul>
       );

@@ -36,8 +36,10 @@ export const event = {
   copyright: '© Road to Legacy 3.0',
   productionUrl: '',
   socials: [
-    { label: 'Instagram', url: '' },
-    { label: 'LinkedIn', url: '' },
+    { id: 'instagram', label: 'Instagram', handle: '@itlegacy.team', url: 'https://www.instagram.com/itlegacy.team' },
+    { id: 'facebook', label: 'Facebook', handle: 'ITlegacySL', url: 'https://web.facebook.com/ITlegacySL?_rdc=1&_rdr#' },
+    { id: 'linkedin', label: 'LinkedIn', handle: 'it-legacy', url: 'https://www.linkedin.com/company/it-legacy/' },
+    { id: 'whatsapp', label: 'WhatsApp', handle: 'Community group', url: 'https://chat.whatsapp.com/DpmeAHbJwSfHa6WPk45m1V' },
   ],
 } as const;
 
@@ -49,6 +51,7 @@ export const navigation = [
   { id: 'translator', label: 'Binary Lab' },
   { id: 'collaboration', label: 'Collaboration' },
   { id: 'partners', label: 'Partners' },
+  { id: 'contact', label: 'Contact' },
 ] as const;
 
 export const universities = [

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { FooterTransmission } from './footer-transmission';
 import { CareerExplorer } from './career-explorer';
 import { PartnerCarousel } from './partner-carousel';
+import { SocialIcon } from './social-icon';
 import { UniversityNetwork } from './university-network';
 import { event, navigation, partners } from '../../../data/event';
 import { ui } from '../../../data/interface';
@@ -94,7 +95,7 @@ export function SiteFooter() {
   const socials = event.socials.filter(({ url }) => url);
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="contact" tabIndex={-1}>
       <div className="wrap">
         <div className="footer-main">
           <div className="footer-feature">
@@ -115,16 +116,27 @@ export function SiteFooter() {
                 {community.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
               </ul>
             </div>
+            {socials.length > 0 && (
+              <div>
+                <h2>Contact</h2>
+                <ul className="footer-contact-list" aria-label="Contact channels">
+                  {socials.map(({ id, label, url }) => (
+                    <li key={id}>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        <SocialIcon id={id} />
+                        <span>{label}</span>
+                        <span className="footer-external" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </nav>
         </div>
         <div className="footer-bottom">
           <span>{event.copyright}</span>
           <FooterTransmission />
-          {socials.length > 0 && (
-            <ul aria-label="Social accounts">
-              {socials.map(({ label, url }) => <li key={label}><a href={url}>{label}</a></li>)}
-            </ul>
-          )}
         </div>
       </div>
     </footer>
